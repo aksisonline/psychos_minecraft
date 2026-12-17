@@ -33,7 +33,13 @@ The server runs Minecraft **26.4** in offline mode, so cracked launchers work to
 The app isn't code-signed (that costs money), so your system may be cautious the first time:
 
 - **Windows:** "Windows protected your PC". Click **More info**, then **Run anyway**.
-- **Mac:** unzip it, then **right-click `psychos.app` → Open → Open**. Double-clicking works after the first time.
+- **Mac:** unzip it and open `psychos.app`. macOS will say it can't verify the app, because it isn't notarized
+  (that needs a paid Apple account). Open **System Settings → Privacy & Security**, scroll down, and click
+  **Open Anyway** next to "psychos". If macOS says the app is **"damaged"**, it isn't. Run this once in Terminal,
+  then open the app again:
+
+      xattr -cr ~/Downloads/psychos.app
+
 - **Linux:** make it runnable once with `chmod +x psychos-linux-x64`, then run it.
 
 ## Troubleshooting
@@ -43,6 +49,7 @@ The app isn't code-signed (that costs money), so your system may be cautious the
 | "Server did not answer… It may be offline." | The tunnel is up but the server isn't answering. Try again in a minute, or ask the host. |
 | "Port 25565 is already in use" | Another program is using that port. The app tries the next ports automatically and shows the address it picked, so use that one. |
 | Minecraft says "Can't connect to server" | Check the app is switched on and shows **Connected**, and that the address in Minecraft matches the one in the app. |
+| Mac says the app is "damaged" | It is not damaged, just unverified. Run `xattr -cr ~/Downloads/psychos.app` in Terminal (see above). |
 | Antivirus complains | It's a new, unsigned program. The full source is in this repository if you want to check it or build it yourself. |
 
 ## How it works
